@@ -670,13 +670,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* VOICE: carnet de terrain d'ingénieur, sobre.
    IDEA: une fiche de relevé hivernal, un point = une ligne.
    PICTURE: la carte swisstopo, puis le profil mensuel oct–mars.
-   COLOUR/TYPE: neige et encre, bleu glacier, orange « soleil bas » pour > 500.
+   COLOUR/TYPE: neige et encre, bleu glacier ; vert > 500, orange 400–500, rouge < 400.
    LAYOUT: carte à gauche, fiche à droite ; empilé sous 760px. */
-:root{--ink:#0f1b2d;--muted:#566275;--bg:#f4f6f9;--panel:#fff;--line:#d8dfe8;--ice:#1f5fa8;--ice-soft:#e7effa;--sun:#c2410c;--sun-bg:#fff0e5;--warn:#9a3412;--r:10px}
-@media (prefers-color-scheme:dark){:root{--ink:#e7edf5;--muted:#9eb0c4;--bg:#0b1420;--panel:#121e2e;--line:#23354b;--ice:#78aefc;--ice-soft:#16263b;--sun:#ff8f57;--sun-bg:#33200f;--warn:#fdba74}}
+:root{--ink:#0f1b2d;--muted:#566275;--bg:#f4f6f9;--panel:#fff;--line:#d8dfe8;--ice:#1f5fa8;--ice-soft:#e7effa;--ok:#2b8a3e;--ok-bg:#e3f4e7;--mid:#c2410c;--mid-bg:#fff0e5;--low:#c92a2a;--low-bg:#fdeaea;--warn:#9a3412;--r:10px}
+@media (prefers-color-scheme:dark){:root{--ink:#e7edf5;--muted:#9eb0c4;--bg:#0b1420;--panel:#121e2e;--line:#23354b;--ice:#78aefc;--ice-soft:#16263b;--ok:#69db7c;--ok-bg:#16301f;--mid:#ffa94d;--mid-bg:#3a2612;--low:#ff8787;--low-bg:#3b1a1a;--warn:#fdba74}}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:18px max(4vw,16px) 0;border-bottom:1px solid var(--line);background:var(--panel)}
 .top h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1}
 .top p{margin:4px 0 12px;color:var(--muted);font-size:14px}
@@ -685,48 +686,80 @@ button,input{font:inherit;color:inherit}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ice)}
 .tabs .n{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:99px;background:var(--ice-soft);color:var(--ice);font-size:13px;margin-left:4px}
 main{padding:16px max(4vw,16px) 24px;max-width:1400px;margin:0 auto}
-.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;align-items:start}
-@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.below{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:860px){.below{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#map-add{height:52vh;min-height:300px}}
+.panel h2{font-size:17px;margin:0}
+.field{display:grid;gap:6px}
 .map{height:min(68vh,640px);min-height:340px;border-radius:var(--r);border:1px solid var(--line);z-index:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:14px;align-content:start}
 label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
-input[type=text]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+input[type=text],select{width:100%;height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23566275' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+@media(prefers-color-scheme:dark){select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239eb0c4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
 .btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
 .btn.primary{background:var(--ice);border-color:var(--ice);color:#fff}
 @media(prefers-color-scheme:dark){.btn.primary{color:#0b1420}}
 .btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 .muted{color:var(--muted);font-size:14px;margin:0}
-#msg{margin:0;font-size:14px;min-height:1.5em}
-#msg.err{color:var(--warn)}
+#msg,#msg-save{margin:0;font-size:14px;min-height:1.5em}
+#msg-save:empty{display:none}
+.err{color:var(--warn)!important}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.res-col{display:grid;gap:12px;align-content:start}
 .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .big b{font-size:clamp(40px,6vw,56px);line-height:1;font-variant-numeric:tabular-nums}
 .badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600;margin:0}
-.badge.yes{background:var(--sun-bg);color:var(--sun)}.badge.no{background:var(--ice-soft);color:var(--muted)}
-.bars{display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
-.bar i{display:block;height:14px;border-radius:3px;background:var(--ice)}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-dl{margin-top:8px!important;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.mid{background:var(--mid-bg);color:var(--mid)}.badge.low{background:var(--low-bg);color:var(--low)}
+.chart{margin:4px 0 0}
+.chart p{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.vbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:180px;border-bottom:1px solid var(--line)}
+.vbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.vbar b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.vbar i{display:block;width:72%;max-width:42px;min-height:2px;background:var(--ice);border-radius:4px 4px 0 0}
+.vlabels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:4px;text-align:center;font-size:13px;color:var(--muted)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
 dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}
+#save{grid-column:1/-1}
+.save-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px 20px;align-items:end}
+.save-row .btn{min-width:170px}
+@media(max-width:860px){.save-row{grid-template-columns:minmax(0,1fr)}.save-row .btn{margin-top:8px}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{display:grid;gap:2px;align-content:start;padding:14px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.kpi-v{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi-l{font-size:14px;color:var(--ink)}
+.kpi-s{font-size:13px;color:var(--muted);min-height:1.3em}
+.kpi.ok{background:var(--ok-bg);border-color:transparent}.kpi.ok .kpi-v{color:var(--ok)}
+.kpi.mid{background:var(--mid-bg);border-color:transparent}.kpi.mid .kpi-v{color:var(--mid)}
+.kpi.low{background:var(--low-bg);border-color:transparent}.kpi.low .kpi-v{color:var(--low)}
 a{color:var(--ice)}
 .summary{font-size:18px;margin:0 0 12px}
 .summary b{font-variant-numeric:tabular-nums}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{padding-left:12px}th:last-child,td:last-child{padding-right:12px}
 th:first-child,td:first-child,th.l,td.l{text-align:left}
 th button{border:0;background:none;font-weight:700;cursor:pointer;padding:0;min-height:32px}
 tbody tr{cursor:pointer}
-tr.elig td{background:var(--sun-bg)}
-tr.elig td.tot{color:var(--sun)}
 td.tot{font-weight:700}
+td .badge{font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center}
+tr.editing td{background:var(--ice-soft)}
+tr.editing input[type=text]{min-width:11em;height:36px;padding:4px 8px}
+tr.editing select{min-width:10em;height:36px;padding:4px 32px 4px 8px;background-position:right 10px center}
+.icon{width:36px;height:36px;min-height:36px;padding:0;display:inline-grid;place-items:center;color:var(--muted)}
+.icon:hover{color:var(--ink)}.icon[data-del]:hover{color:var(--low)}
+.icon.armed{width:auto;padding:0 8px;font-size:13px;color:var(--low);border-color:var(--low)}
+.acts{display:flex;gap:6px;justify-content:flex-end}
 .empty{padding:24px;text-align:center;color:var(--muted)}
-.del{min-height:32px;padding:2px 10px;font-size:13px}
+.del{min-height:32px;padding:2px 8px;font-size:13px}
 footer{padding:8px max(4vw,16px) 32px;max-width:1400px;margin:0 auto;color:var(--muted);font-size:13px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 0 0}
+#view-res .legend{margin-bottom:28px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 </style>
 </head>
@@ -744,40 +777,91 @@ footer{padding:8px max(4vw,16px) 32px;max-width:1400px;margin:0 auto;color:var(-
 
 <main>
   <section id="view-add" role="tabpanel" aria-labelledby="tab-add">
-    <div class="split">
-      <div id="map-add" class="map" aria-label="Carte de Suisse : clique pour choisir un emplacement"></div>
-      <aside class="panel">
+    <div id="map-add" class="map" aria-label="Carte de Suisse : clique pour choisir un emplacement"></div>
+    <div class="below">
+      <div class="panel" id="choix">
+        <h2>1. Choisir un emplacement</h2>
+        <p class="muted">Clique sur la carte, géolocalise-toi ou saisis des coordonnées.</p>
         <button id="btn-locate" class="btn">Me géolocaliser</button>
-        <label for="coord">Ou saisir des coordonnées (WGS84 ou LV95)</label>
-        <div class="row">
-          <input type="text" id="coord" style="flex:1 1 200px" placeholder="46.2044, 6.1432 ou 2'500'025 / 1'117'825" autocomplete="off">
-          <button id="btn-goto" class="btn" style="flex:0 0 auto">Placer</button>
+        <div class="field">
+          <label for="coord">Coordonnées (WGS84 ou LV95)</label>
+          <div class="row">
+            <input type="text" id="coord" style="flex:1 1 180px" placeholder="46.2044, 6.1432 ou 2'500'025 / 1'117'825" autocomplete="off">
+            <button id="btn-goto" class="btn" style="flex:0 0 auto">Placer</button>
+          </div>
         </div>
-        <label for="name">Nom de l'emplacement (facultatif)</label>
-        <input type="text" id="name" maxlength="80" placeholder="Grange, façade nord du chalet…" autocomplete="off">
-        <p id="pos" class="muted">Clique sur la carte, géolocalise-toi ou saisis des coordonnées.</p>
-        <button id="btn-run" class="btn primary" disabled>Analyser et enregistrer</button>
+        <p id="pos" class="muted">Aucun point choisi.</p>
+        <button id="btn-run" class="btn primary" disabled>Analyser</button>
         <p id="msg" role="status"></p>
-        <div id="result" hidden>
-          <div class="big"><b id="r-total">—</b><span>kWh/kWp d'octobre à mars</span></div>
-          <p><span id="r-badge" class="badge"></span></p>
-          <div id="r-bars" class="bars" aria-label="Production attendue par mois"></div>
-          <dl>
-            <dt>Cellule LV95</dt><dd id="r-cell">—</dd>
-            <dt>Production annuelle</dt><dd id="r-year">—</dd>
-            <dt>Part de l'hiver</dt><dd id="r-share">—</dd>
-            <dt>Rayonnement hiver</dt><dd id="r-rad">—</dd>
-          </dl>
-          <a id="r-link" href="#" target="_blank" rel="noopener">Fiche OFEN de cette cellule</a>
+      </div>
+
+      <div class="panel" id="placeholder">
+        <h2>2. Résultat</h2>
+        <p class="muted">Le résultat de l'analyse s'affichera ici : production mois par mois, commune, canton et altitude. Tu pourras ensuite l'enregistrer.</p>
+      </div>
+
+      <div class="panel" id="result" hidden>
+        <div class="res-grid">
+          <div class="res-col">
+            <h2>2. Résultat</h2>
+            <div class="big"><b id="r-total">—</b><span>kWh/kWp d'octobre à mars</span></div>
+            <p style="margin:0"><span id="r-badge" class="badge"></span></p>
+            <div class="chart">
+              <p>Production attendue par mois (kWh/kWp)</p>
+              <div id="r-bars" class="vbars" role="img" aria-label="Production attendue par mois, d'octobre à mars"></div>
+              <div class="vlabels" aria-hidden="true"><span>Oct</span><span>Nov</span><span>Déc</span><span>Jan</span><span>Fév</span><span>Mar</span></div>
+            </div>
+          </div>
+          <div class="res-col">
+            <dl>
+              <dt>Commune</dt><dd id="r-commune">—</dd>
+              <dt>Canton</dt><dd id="r-canton">—</dd>
+              <dt>Altitude</dt><dd id="r-alt">—</dd>
+              <dt>Cellule LV95</dt><dd id="r-cell">—</dd>
+              <dt>Production annuelle</dt><dd id="r-year">—</dd>
+              <dt>Part de l'hiver</dt><dd id="r-share">—</dd>
+              <dt>Rayonnement hiver</dt><dd id="r-rad">—</dd>
+            </dl>
+            <a id="r-link" href="#" target="_blank" rel="noopener">Fiche OFEN de cette cellule</a>
+          </div>
         </div>
-      </aside>
+      </div>
+
+      <form class="panel" id="save" novalidate hidden>
+        <h2>3. Enregistrer ce résultat</h2>
+        <div class="save-row">
+          <div class="field">
+            <label for="name">Nom (facultatif)</label>
+            <input type="text" id="name" maxlength="80" placeholder="Vigne du haut, buvette du stade…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="affect">Affectation de l'emplacement</label>
+            <select id="affect">
+              <option value="">Choisir…</option>
+              <option>Vigne</option>
+              <option>Camping</option>
+              <option>Terrain de foot</option>
+              <option>Terrain de tennis</option>
+              <option>Piscine</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <button id="btn-save" type="submit" class="btn primary" disabled>Enregistrer</button>
+        </div>
+        <p id="msg-save" role="status"></p>
+      </form>
     </div>
   </section>
 
   <section id="view-res" role="tabpanel" aria-labelledby="tab-res" hidden>
-    <p class="summary" id="summary">Aucun emplacement enregistré pour l'instant.</p>
-    <div id="map-res" class="map" aria-label="Carte des emplacements analysés"></div>
-    <p class="legend"><span><span class="dot" style="background:var(--sun)"></span>plus de 500 kWh/kW en hiver</span><span><span class="dot" style="background:var(--ice)"></span>500 kWh/kW ou moins</span></p>
+    <div class="kpis" id="kpis">
+      <div class="kpi"><span class="kpi-v" id="k-n">0</span><span class="kpi-l">emplacements enregistrés</span><span class="kpi-s">façade 90° plein sud, oct–mars</span></div>
+      <div class="kpi ok"><span class="kpi-v" id="k-ok">0</span><span class="kpi-l">au-dessus de 500 kWh/kW</span><span class="kpi-s" id="k-ok-p"></span></div>
+      <div class="kpi mid"><span class="kpi-v" id="k-mid">0</span><span class="kpi-l">entre 400 et 500</span><span class="kpi-s" id="k-mid-p"></span></div>
+      <div class="kpi low"><span class="kpi-v" id="k-low">0</span><span class="kpi-l">moins de 400</span><span class="kpi-s" id="k-low-p"></span></div>
+    </div>
+    <div id="map-res" class="map" aria-label="Carte des emplacements enregistrés"></div>
+    <p class="legend"><span><span class="dot" style="background:var(--ok)"></span>plus de 500 kWh/kW en hiver</span><span><span class="dot" style="background:var(--mid)"></span>de 400 à 500</span><span><span class="dot" style="background:var(--low)"></span>moins de 400</span></p>
     <div class="toolbar">
       <button id="btn-export" class="btn primary">Exporter en CSV</button>
       <button id="btn-import" class="btn">Importer un CSV</button>
@@ -795,7 +879,7 @@ footer{padding:8px max(4vw,16px) 32px;max-width:1400px;margin:0 auto;color:var(-
 </main>
 
 <footer>
-  <p>Valeurs : couche <code>ch.bfe.solarenergie-einstrahlung_90_grad</code> de l'OFEN (cellules de 50 m), endpoint <code>identify</code> d'api3.geo.admin.ch ; même jeu de données que la fiche <code>extendedHtmlPopup</code>. Production modélisée pour un plan vertical orienté plein sud : les ombrages locaux (bâtiments, arbres) ne sont pas forcément pris en compte.</p>
+  <p>Valeurs : couche <code>ch.bfe.solarenergie-einstrahlung_90_grad</code> de l'OFEN (cellules de 50 m), endpoint <code>identify</code> d'api3.geo.admin.ch ; même jeu de données que la fiche <code>extendedHtmlPopup</code>. Commune et canton : limites communales swissBOUNDARIES3D de l'année en cours. Altitude : service <code>height</code> de geo.admin.ch (modèle altimétrique swisstopo), au point choisi. Production modélisée pour un plan vertical orienté plein sud : les ombrages locaux (bâtiments, arbres) ne sont pas forcément pris en compte.</p>
   <p>Seuil de 500 kWh/kW : bonus hiver fédéral (OEneR) pour les grandes installations mises en service dès le 1<sup>er</sup> janvier 2026 ; l'éligibilité se juge sur la production mesurée, pas sur ce modèle. Fond de carte © swisstopo. Données stockées uniquement dans ce navigateur : exporte le CSV pour les garder ailleurs.</p>
 </footer>
 
@@ -809,15 +893,24 @@ footer{padding:8px max(4vw,16px) 32px;max-width:1400px;margin:0 auto;color:var(-
 {
 const KEY = 'hibernation.pv.v1';
 const LAYER = 'ch.bfe.solarenergie-einstrahlung_90_grad';
+const COMMUNES = 'ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill';
 const SEUIL = 500;
 const MOIS = [['oct','oktober','Oct'],['nov','november','Nov'],['dec','dezember','Déc'],['jan','januar','Jan'],['fev','februar','Fév'],['mar','maerz','Mar']];
-const COLS = ['id','nom','date_requete','lat','lon','e_lv95','n_lv95','feature_id','pv_oct','pv_nov','pv_dec','pv_jan','pv_fev','pv_mar','pv_hiver','pv_annuel','ray_hiver'];
-const NUMS = new Set(COLS.slice(3));
+const CANTONS = {AG:'Argovie',AI:'Appenzell Rhodes-Intérieures',AR:'Appenzell Rhodes-Extérieures',BE:'Berne',BL:'Bâle-Campagne',BS:'Bâle-Ville',
+  FR:'Fribourg',GE:'Genève',GL:'Glaris',GR:'Grisons',JU:'Jura',LU:'Lucerne',NE:'Neuchâtel',NW:'Nidwald',OW:'Obwald',SG:'Saint-Gall',
+  SH:'Schaffhouse',SO:'Soleure',SZ:'Schwytz',TG:'Thurgovie',TI:'Tessin',UR:'Uri',VD:'Vaud',VS:'Valais',ZG:'Zoug',ZH:'Zurich'};
+const COLS = ['id','nom','affectation','commune','canton','altitude','date_requete','lat','lon','e_lv95','n_lv95','feature_id',
+  'pv_oct','pv_nov','pv_dec','pv_jan','pv_fev','pv_mar','pv_hiver','pv_annuel','ray_hiver'];
+const NUMS = new Set(['altitude','lat','lon','e_lv95','n_lv95','feature_id','pv_oct','pv_nov','pv_dec','pv_jan','pv_fev','pv_mar','pv_hiver','pv_annuel','ray_hiver']);
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = new Intl.NumberFormat('fr-CH', {maximumFractionDigits: 0});
-const fmt = (n) => (n === null || n === undefined || !Number.isFinite(+n)) ? '—' : nf.format(+n);
+const fmt = (n) => (n === null || n === undefined || n === '' || !Number.isFinite(+n)) ? '—' : nf.format(+n);
 const elig = (r) => Number(r.pv_hiver) > SEUIL;
+const niveau = (r) => { const v = Number(r.pv_hiver); return v > SEUIL ? 'ok' : v >= 400 ? 'mid' : 'low'; };
+const AFFECTATIONS = ['Vigne', 'Camping', 'Terrain de foot', 'Terrain de tennis', 'Piscine', 'Autre'];
+const ICON_EDIT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_DEL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const popupUrl = (fid) => `https://api3.geo.admin.ch/rest/services/ech/MapServer/${LAYER}/${encodeURIComponent(fid)}/extendedHtmlPopup?lang=fr`;
 
 /* ---------- stockage local ---------- */
@@ -856,50 +949,57 @@ function parseCoord(t) {
 const chf = (v) => nf.format(Math.round(v)).replace(/ | /g, "'");
 
 /* ---------- API geo.admin ---------- */
-function apiUrl(lat, lon, cb) {
-  const p = new URLSearchParams({geometry: `${lon},${lat}`, geometryType: 'esriGeometryPoint', layers: 'all:' + LAYER,
-    tolerance: '0', returnGeometry: 'false', sr: '4326', lang: 'fr'});
-  if (cb) p.set('callback', cb);
+function idUrl(lat, lon, layer, extra) {
+  const p = new URLSearchParams({geometry: `${lon},${lat}`, geometryType: 'esriGeometryPoint', layers: 'all:' + layer,
+    tolerance: '0', returnGeometry: 'false', sr: '4326', lang: 'fr', ...(extra || {})});
   return 'https://api3.geo.admin.ch/rest/services/ech/MapServer/identify?' + p;
 }
-function jsonp(lat, lon) {
+function jsonp(url) {
   return new Promise((resolve, reject) => {
-    const cb = '__pv' + Date.now(), s = document.createElement('script');
+    const cb = '__pv' + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement('script');
     const done = () => { clearTimeout(timer); delete window[cb]; s.remove(); };
     const timer = setTimeout(() => { done(); reject(new Error("l'API ne répond pas")); }, 15000);
     window[cb] = (d) => { done(); resolve(d); };
     s.onerror = () => { done(); reject(new Error("l'API est injoignable (réseau ?)")); };
-    s.src = apiUrl(lat, lon, cb);
+    s.src = url + '&callback=' + cb;
     document.head.appendChild(s);
   });
 }
-async function identify(lat, lon) {
+async function getJSON(url) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
   try {
-    const r = await fetch(apiUrl(lat, lon), {signal: ctl.signal});
+    const r = await fetch(url, {signal: ctl.signal});
     if (!r.ok) throw new Error('réponse HTTP ' + r.status);
     return await r.json();
   } catch (e) {
     if (e.name === 'AbortError') throw new Error('délai de 15 s dépassé');
-    if (e instanceof TypeError) return jsonp(lat, lon);  // CORS ou réseau : on retente en JSONP
+    if (e instanceof TypeError) return jsonp(url);  // CORS ou réseau : on retente en JSONP
     throw e;
   } finally { clearTimeout(timer); }
 }
-function toRow(json, lat, lon, nom) {
+/* Commune et canton : la couche est historisée par année, on demande l'année en cours puis la précédente. */
+async function lieu(lat, lon) {
+  const y = new Date().getFullYear();
+  for (const year of [y, y - 1]) {
+    const j = await getJSON(idUrl(lat, lon, COMMUNES, {timeInstant: String(year)}));
+    const f = j && Array.isArray(j.results) ? j.results.find((x) => x.attributes && x.attributes.gemname) : null;
+    if (f) return {commune: String(f.attributes.gemname), canton: CANTONS[f.attributes.kanton] || String(f.attributes.kanton || '')};
+  }
+  return {commune: '', canton: ''};
+}
+function toRow(json, lat, lon) {
   const f = json && Array.isArray(json.results) ? json.results[0] : null;
   if (!f) return null;
   const a = f.attributes || {};
   const num = (k) => { const v = Number(a[k]); return a[k] === null || a[k] === undefined || !Number.isFinite(v) ? null : v; };
-  const r = {id: '', nom, date_requete: new Date().toISOString(), lat: +lat.toFixed(6), lon: +lon.toFixed(6),
-    e_lv95: num('x'), n_lv95: num('y'), feature_id: f.featureId ?? f.id};
+  const r = {id: '', nom: '', affectation: '', commune: '', canton: '', altitude: null, date_requete: new Date().toISOString(),
+    lat: +lat.toFixed(6), lon: +lon.toFixed(6), e_lv95: num('x'), n_lv95: num('y'), feature_id: f.featureId ?? f.id};
   for (const [k, de] of MOIS) r['pv_' + k] = num(`pvproduktion_${de}_kwhkwp`);
   const somme = MOIS.reduce((s, [k]) => s + (r['pv_' + k] ?? 0), 0);
   r.pv_hiver = num('pvproduktion_wintersumme_kwhkwp') ?? somme;
   r.pv_annuel = num('pvproduktion_jahressumme_kwhkwp');
   r.ray_hiver = num('globalstrahlung_wintersumme_kwhm2');
-  r.id = `r-${r.feature_id}-${Date.now()}`;
-  r._ecart = Math.abs(somme - r.pv_hiver);
-  return r;
+  return {row: r, ecart: Math.abs(somme - r.pv_hiver)};
 }
 
 /* ---------- cartes ---------- */
@@ -925,15 +1025,20 @@ function makeMap(id, onFail) {
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const say = (el, t, err) => { el.textContent = t; el.classList.toggle('err', !!err); };
 
+/* ---------- onglet Ajouter : choisir, analyser, enregistrer ---------- */
 const mapAdd = makeMap('map-add', () => say($('#msg'), "La couche OFEN n'a pas pu s'afficher ; la carte et l'analyse restent utilisables."));
-let point = null, pick = null;
+let point = null, pick = null, current = null;
+function showRes(on) { $('#result').hidden = !on; $('#save').hidden = !on; $('#placeholder').hidden = on; }   // current = dernier résultat analysé, pas encore enregistré
 function setPoint(lat, lon, how) {
   point = {lat, lon};
+  current = null;
+  showRes(false);
   if (pick) pick.setLatLng([lat, lon]);
   else pick = L.circleMarker([lat, lon], {radius: 9, weight: 3, color: css('--ice'), fillColor: '#fff', fillOpacity: 1}).addTo(mapAdd);
   const [E, N] = wgsToLv95(lat, lon);
   $('#pos').textContent = `${how} : ${lat.toFixed(5)}, ${lon.toFixed(5)} · LV95 ${chf(E)} / ${chf(N)}`;
   $('#btn-run').disabled = false;
+  say($('#msg'), '');
 }
 mapAdd.on('click', (e) => setPoint(e.latlng.lat, e.latlng.lng, 'Point choisi'));
 
@@ -944,7 +1049,7 @@ $('#btn-locate').addEventListener('click', () => {
     const {latitude: la, longitude: lo, accuracy} = p.coords;
     setPoint(la, lo, `Ta position (± ${Math.round(accuracy)} m)`);
     mapAdd.setView([la, lo], 16);
-    say($('#msg'), accuracy > 50 ? 'Précision supérieure à 50 m : la cellule voisine peut être retenue.' : '');
+    if (accuracy > 50) say($('#msg'), 'Précision supérieure à 50 m : la cellule voisine peut être retenue.');
   }, (err) => {
     say($('#msg'), err.code === 1 ? "Géolocalisation refusée. Ouvre la page en https (ou autorise la position) et réessaie."
       : "Position introuvable pour l'instant.", true);
@@ -955,73 +1060,110 @@ function goto() {
   if (!c) { say($('#msg'), 'Coordonnées non reconnues. Exemples : 46.2044, 6.1432 ou 2500025 1117825.', true); return; }
   setPoint(c[0], c[1], 'Coordonnées saisies');
   mapAdd.setView(c, 15);
-  say($('#msg'), '');
 }
 $('#btn-goto').addEventListener('click', goto);
 $('#coord').addEventListener('keydown', (e) => { if (e.key === 'Enter') goto(); });
 
 $('#btn-run').addEventListener('click', async () => {
   if (!point) return;
-  const btn = $('#btn-run');
+  const btn = $('#btn-run'), p = point;
   btn.disabled = true;
-  $('#result').hidden = true;
+  showRes(false);
+  current = null;
   say($('#msg'), 'Interrogation de l’API geo.admin…');
   try {
-    const json = await identify(point.lat, point.lon);
-    const r = toRow(json, point.lat, point.lon, $('#name').value.trim());
-    if (!r) { say($('#msg'), 'Aucune donnée OFEN à cet endroit (hors de Suisse ?). Rien n’a été enregistré.', true); return; }
-    const ecart = r._ecart; delete r._ecart;
-    rows.push(r); persist(); renderAll(); showResult(r);
-    let t = `Enregistré le ${new Date(r.date_requete).toLocaleString('fr-CH')}.`;
-    if (ecart > 3) t += ` Attention : la somme des mois diffère du total hiver de ${fmt(ecart)} kWh/kWp.`;
-    if (!storageOk) t += ' Stockage du navigateur indisponible : exporte le CSV avant de fermer la page.';
-    say($('#msg'), t, !storageOk || ecart > 3);
-    $('#name').value = '';
+    const [E, N] = wgsToLv95(p.lat, p.lon);
+    const [json, ou, alt] = await Promise.all([
+      getJSON(idUrl(p.lat, p.lon, LAYER)),
+      lieu(p.lat, p.lon).catch(() => ({commune: '', canton: ''})),
+      getJSON(`https://api3.geo.admin.ch/rest/services/height?easting=${E.toFixed(1)}&northing=${N.toFixed(1)}&sr=2056`)
+        .then((j) => { const h = Number(j && j.height); return Number.isFinite(h) ? Math.round(h) : null; }).catch(() => null),
+    ]);
+    if (point !== p) return;  // le point a changé pendant la requête
+    const res = toRow(json, p.lat, p.lon);
+    if (!res) { say($('#msg'), 'Aucune donnée OFEN à cet endroit (hors de Suisse ?).', true); return; }
+    current = Object.assign(res.row, ou, {altitude: alt});
+    showResult(current);
+    if (window.innerWidth < 860) $('#result').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    let t = 'Analyse terminée. Pour garder ce résultat, choisis une affectation puis « Enregistrer ».';
+    if (res.ecart > 3) t += ` Attention : la somme des mois diffère du total hiver de ${fmt(res.ecart)} kWh/kWp.`;
+    if (!ou.commune) t += ' Commune introuvable à cet endroit.';
+    if (alt === null) t += ' Altitude indisponible.';
+    say($('#msg'), t, res.ecart > 3);
   } catch (e) {
     say($('#msg'), 'Échec de la requête : ' + e.message + '.', true);
   } finally { btn.disabled = false; }
 });
 
 function showResult(r) {
-  $('#result').hidden = false;
+  showRes(true);
   $('#r-total').textContent = fmt(r.pv_hiver);
   const b = $('#r-badge');
-  b.className = 'badge ' + (elig(r) ? 'yes' : 'no');
-  b.textContent = elig(r) ? `Au-dessus du seuil de ${SEUIL} kWh/kW` : `Sous le seuil de ${SEUIL} kWh/kW (écart ${fmt(SEUIL - r.pv_hiver)})`;
+  const nv = niveau(r);
+  b.className = 'badge ' + nv;
+  b.textContent = nv === 'ok' ? `Au-dessus du seuil de ${SEUIL} kWh/kW`
+    : nv === 'mid' ? `Entre 400 et 500 kWh/kW : à ${fmt(SEUIL - r.pv_hiver)} du seuil`
+    : `Moins de 400 kWh/kW : à ${fmt(SEUIL - r.pv_hiver)} du seuil`;
   const max = Math.max(130, ...MOIS.map(([k]) => +r['pv_' + k] || 0));
   $('#r-bars').innerHTML = MOIS.map(([k, , lab]) => {
     const v = +r['pv_' + k] || 0;
-    return `<div class="bar"><span>${lab}</span><i style="width:${(v / max * 100).toFixed(1)}%"></i><span>${fmt(r['pv_' + k])}</span></div>`;
+    return `<div class="vbar" title="${lab} : ${fmt(r['pv_' + k])} kWh/kWp"><b>${fmt(r['pv_' + k])}</b><i style="height:calc((100% - 22px) * ${(v / max).toFixed(3)})"></i></div>`;
   }).join('');
+  $('#r-commune').textContent = r.commune || '—';
+  $('#r-canton').textContent = r.canton || '—';
+  $('#r-alt').textContent = r.altitude === null || r.altitude === undefined ? '—' : `${fmt(r.altitude)} m`;
   $('#r-cell').textContent = r.e_lv95 ? `${chf(r.e_lv95)} / ${chf(r.n_lv95)}` : '—';
   $('#r-year').textContent = r.pv_annuel ? `${fmt(r.pv_annuel)} kWh/kWp` : '—';
   $('#r-share').textContent = r.pv_annuel ? `${Math.round(r.pv_hiver / r.pv_annuel * 100)} %` : '—';
   $('#r-rad').textContent = r.ray_hiver ? `${fmt(r.ray_hiver)} kWh/m²` : '—';
   $('#r-link').href = popupUrl(r.feature_id);
+  $('#name').value = '';
+  $('#affect').value = '';
+  $('#btn-save').disabled = true;
+  $('#btn-save').textContent = 'Enregistrer';
+  say($('#msg-save'), '');
 }
+$('#affect').addEventListener('change', () => { $('#btn-save').disabled = !current || current.saved || !$('#affect').value; });
+$('#save').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!current || current.saved) return;
+  if (!$('#affect').value) { say($('#msg-save'), 'Choisis une affectation.', true); return; }
+  const r = {};
+  for (const c of COLS) r[c] = current[c] ?? '';
+  r.nom = $('#name').value.trim();
+  r.affectation = $('#affect').value;
+  r.id = `r-${current.feature_id}-${Date.now()}`;
+  rows.push(r); persist(); renderAll();
+  current.saved = true;
+  $('#btn-save').disabled = true;
+  $('#btn-save').textContent = 'Enregistré';
+  say($('#msg-save'), storageOk ? 'Ajouté à l’onglet Résultats.' : 'Stockage du navigateur indisponible : exporte le CSV avant de fermer la page.', !storageOk);
+});
 
 /* ---------- résultats ---------- */
 let mapRes = null, layerRes = null;
 const markers = new Map();
 let sort = {key: 'pv_hiver', dir: -1};
-const HEAD = [['nom', 'Emplacement', 'l'], ['pv_hiver', 'Hiver oct–mars', ''], ...MOIS.map(([k, , lab]) => ['pv_' + k, lab, '']), ['pv_annuel', 'Année', ''], ['date_requete', 'Date', 'l']];
+const HEAD = [['nom', 'Emplacement', 'l'], ['affectation', 'Affectation', 'l'], ['commune', 'Commune', 'l'], ['altitude', 'Alt. (m)', ''], ['pv_hiver', 'Hiver oct–mars', ''],
+  ...MOIS.map(([k, , lab]) => ['pv_' + k, lab, '']), ['pv_annuel', 'Année', ''], ['date_requete', 'Date', 'l']];
 
 function ensureMapRes() {
   if (mapRes) return;
   mapRes = makeMap('map-res', () => say($('#msg-res'), "La couche OFEN n'a pas pu s'afficher."));
   layerRes = L.featureGroup().addTo(mapRes);
 }
-function renderMap() {
+function renderMap(fit = true) {
   if (!mapRes) return;
   layerRes.clearLayers(); markers.clear();
   for (const r of rows) {
     if (!Number.isFinite(+r.lat) || !Number.isFinite(+r.lon)) continue;
     const m = L.circleMarker([+r.lat, +r.lon], {radius: 8, weight: 2, color: '#fff',
-      fillColor: elig(r) ? css('--sun') : css('--ice'), fillOpacity: 0.95});
-    m.bindPopup(`<b>${esc(r.nom || 'Sans nom')}</b><br>${fmt(r.pv_hiver)} kWh/kWp oct–mars<br><a href="${popupUrl(r.feature_id)}" target="_blank" rel="noopener">Fiche OFEN</a>`);
+      fillColor: css('--' + niveau(r)), fillOpacity: 0.95});
+    const lieuTxt = [r.affectation, r.commune && `${r.commune}${r.canton ? ' (' + r.canton + ')' : ''}`, Number.isFinite(+r.altitude) && r.altitude !== null && r.altitude !== '' ? `${fmt(r.altitude)} m` : ''].filter(Boolean).join(' · ');
+    m.bindPopup(`<b>${esc(r.nom || 'Sans nom')}</b>${lieuTxt ? '<br>' + esc(lieuTxt) : ''}<br>${fmt(r.pv_hiver)} kWh/kWp oct–mars<br><a href="${popupUrl(r.feature_id)}" target="_blank" rel="noopener">Fiche OFEN</a>`);
     m.addTo(layerRes); markers.set(r.id, m);
   }
-  if (rows.length) mapRes.fitBounds(layerRes.getBounds(), {padding: [40, 40], maxZoom: 14});
+  if (rows.length && fit) mapRes.fitBounds(layerRes.getBounds(), {padding: [40, 40], maxZoom: 14});
 }
 function renderTable() {
   $('#thead').innerHTML = HEAD.map(([k, lab, cls]) =>
@@ -1030,21 +1172,37 @@ function renderTable() {
     const x = a[sort.key], y = b[sort.key];
     return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), 'fr')) * sort.dir;
   });
-  $('#tbody').innerHTML = list.length ? list.map((r) => `<tr data-id="${esc(r.id)}" class="${elig(r) ? 'elig' : ''}">
-      <td>${esc(r.nom || 'Sans nom')}<br><small class="muted">${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}</small></td>
-      <td class="tot">${fmt(r.pv_hiver)}</td>
+  const affOptions = (cur) => {
+    const list = !cur || AFFECTATIONS.includes(cur) ? AFFECTATIONS : [cur, ...AFFECTATIONS];
+    return (cur ? '' : '<option value="">—</option>') + list.map((a) => `<option${a === cur ? ' selected' : ''}>${esc(a)}</option>`).join('');
+  };
+  $('#tbody').innerHTML = list.length ? list.map((r) => {
+    const ed = r.id === editing;
+    const coords = `<small class="muted">${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}</small>`;
+    return `<tr data-id="${esc(r.id)}" class="${ed ? 'editing' : ''}">
+      <td>${ed ? `<input type="text" class="ed-nom" maxlength="80" value="${esc(r.nom)}" placeholder="Sans nom" aria-label="Nom">` : esc(r.nom || 'Sans nom')}<br>${coords}</td>
+      <td class="l">${ed ? `<select class="ed-aff" aria-label="Affectation">${affOptions(r.affectation)}</select>` : esc(r.affectation || '—')}</td>
+      <td class="l">${esc(r.commune || '—')}<br><small class="muted">${esc(r.canton || '')}</small></td>
+      <td>${fmt(r.altitude)}</td>
+      <td class="tot"><span class="badge ${niveau(r)}">${fmt(r.pv_hiver)}</span></td>
       ${MOIS.map(([k]) => `<td>${fmt(r['pv_' + k])}</td>`).join('')}
       <td>${fmt(r.pv_annuel)}</td><td class="l">${esc(new Date(r.date_requete).toLocaleDateString('fr-CH'))}</td>
-      <td><button class="btn del" data-del="${esc(r.id)}">Retirer</button></td></tr>`).join('')
-    : `<tr><td colspan="${HEAD.length + 1}" class="empty">Aucun emplacement. Ajoute-en un depuis l'onglet « Ajouter un emplacement » ou importe un CSV.</td></tr>`;
+      <td><div class="acts">${ed
+        ? `<button class="btn del" data-ok>OK</button><button class="btn del" data-cancel>Annuler</button>`
+        : `<button class="btn icon" data-edit title="Modifier" aria-label="Modifier">${ICON_EDIT}</button><button class="btn icon" data-del="${esc(r.id)}" title="Retirer" aria-label="Retirer">${ICON_DEL}</button>`}</div></td></tr>`;
+  }).join('')
+    : `<tr><td colspan="${HEAD.length + 1}" class="empty">Aucun emplacement. Analyse un point dans l'onglet « Ajouter un emplacement » puis enregistre-le, ou importe un CSV.</td></tr>`;
 }
 function renderSummary() {
-  const n = rows.length, k = rows.filter(elig).length;
+  const n = rows.length, k = rows.filter(elig).length, m = rows.filter((r) => niveau(r) === 'mid').length, lo = n - k - m;
+  const pct = (x) => (n ? `${Math.round(x / n * 100)} % des emplacements` : '');
   $('#count').textContent = n;
-  $('#summary').innerHTML = n ? `<b>${n}</b> emplacement${n > 1 ? 's' : ''} analysé${n > 1 ? 's' : ''}, dont <b>${k}</b> au-dessus de ${SEUIL} kWh/kW en hiver.`
-    : 'Aucun emplacement enregistré pour l’instant.';
+  $('#k-n').textContent = n;
+  $('#k-ok').textContent = k; $('#k-ok-p').textContent = pct(k);
+  $('#k-mid').textContent = m; $('#k-mid-p').textContent = pct(m);
+  $('#k-low').textContent = lo; $('#k-low-p').textContent = pct(lo);
 }
-function renderAll() { renderSummary(); renderTable(); renderMap(); }
+function renderAll(fit = true) { renderSummary(); renderTable(); renderMap(fit); }
 
 $('#thead').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-k]'); if (!b) return;
@@ -1055,11 +1213,32 @@ $('#thead').addEventListener('click', (e) => {
 let armed = null;
 function arm(btn, label, action) {
   if (armed === btn) { armed = null; action(); return; }
-  if (armed) armed.textContent = armed.dataset.label;
-  btn.dataset.label = btn.textContent; btn.textContent = label; armed = btn;
-  setTimeout(() => { if (armed === btn) { btn.textContent = btn.dataset.label; armed = null; } }, 4000);
+  const restore = (b) => { b.innerHTML = b._html; b.classList.remove('armed'); };
+  if (armed) restore(armed);
+  btn._html = btn.innerHTML; btn.textContent = label; btn.classList.add('armed'); armed = btn;
+  setTimeout(() => { if (armed === btn) { restore(btn); armed = null; } }, 4000);
 }
+let editing = null;
+function saveEdit(tr) {
+  const r = rows.find((x) => x.id === tr.dataset.id);
+  if (!r) return;
+  r.nom = tr.querySelector('.ed-nom').value.trim().slice(0, 80);
+  r.affectation = tr.querySelector('.ed-aff').value;
+  editing = null; persist(); renderAll(false);
+  say($('#msg-res'), storageOk ? 'Modification enregistrée.' : 'Stockage du navigateur indisponible : exporte le CSV.', !storageOk);
+}
+$('#tbody').addEventListener('keydown', (e) => {
+  const tr = e.target.closest('tr.editing');
+  if (!tr) return;
+  if (e.key === 'Enter') { e.preventDefault(); saveEdit(tr); }
+  if (e.key === 'Escape') { editing = null; renderTable(); }
+});
 $('#tbody').addEventListener('click', (e) => {
+  const tr0 = e.target.closest('tr[data-id]');
+  if (e.target.closest('button[data-edit]')) { editing = tr0.dataset.id; renderTable(); const i = document.querySelector('#tbody .ed-nom'); if (i) i.focus(); return; }
+  if (e.target.closest('button[data-ok]')) { saveEdit(tr0); return; }
+  if (e.target.closest('button[data-cancel]')) { editing = null; renderTable(); return; }
+  if (e.target.closest('input, select') || (tr0 && tr0.classList.contains('editing'))) return;
   const d = e.target.closest('button[data-del]');
   if (d) { arm(d, 'Confirmer ?', () => { rows = rows.filter((r) => r.id !== d.dataset.del); persist(); renderAll(); }); return; }
   const tr = e.target.closest('tr[data-id]');
@@ -1096,19 +1275,19 @@ $('#btn-export').addEventListener('click', () => {
   a.download = `pv-hivernal-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  say($('#msg-res'), `${rows.length} ligne(s) exportée(s). Importe ce fichier dans le Dashboard Claude.`);
+  say($('#msg-res'), `${rows.length} ligne(s) exportée(s).`);
 });
 $('#btn-import').addEventListener('click', () => $('#file').click());
 $('#file').addEventListener('change', async (e) => {
   const f = e.target.files[0]; e.target.value = '';
   if (!f) return;
   try {
-    const got = parseCSV(await f.text()).filter((r) => r.id && r.pv_hiver !== '');
+    const got = parseCSV(await f.text()).filter((r) => r.id && r.pv_hiver !== '' && r.pv_hiver !== undefined);
     if (!got.length) throw new Error('aucune ligne valide (colonnes id et pv_hiver attendues)');
     const byId = new Map(rows.map((r) => [r.id, r]));
     for (const g of got) {
       const r = {};
-      for (const c of COLS) r[c] = NUMS.has(c) ? (g[c] === '' || g[c] === undefined ? null : Number(String(g[c]).replace(',', '.'))) : (g[c] ?? '');
+      for (const c of COLS) r[c] = NUMS.has(c) ? (g[c] === '' || g[c] === undefined ? null : Number(String(g[c]).replace(',', '.'))) : String(g[c] ?? '');
       byId.set(r.id, r);
     }
     rows = [...byId.values()]; persist(); renderAll();
