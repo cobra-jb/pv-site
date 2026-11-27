@@ -743,6 +743,16 @@ select{-webkit-appearance:none;appearance:none;padding-right:36px;background-ima
 .big small{display:block;width:100%;font-size:14px;color:var(--muted)}
 td.dual b{display:block;font-weight:600}td.dual small{display:block;font-size:12px;color:var(--muted)}
 td.t90{color:var(--muted)}
+.kpi-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch;margin:0 0 16px}
+.seg-box{display:grid;align-content:center;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.seg-l{font-size:14px;color:var(--muted)}
+.seg{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.seg button{flex:1;min-width:58px;min-height:40px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer;font-weight:700;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--ice);color:#fff}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#0b1420}}
+.seg button:focus-visible{outline:3px solid var(--ice);outline-offset:1px}
+@media(max-width:760px){.kpi-row{grid-template-columns:minmax(0,1fr)}.seg-box{order:-1;display:flex;align-items:center;justify-content:space-between}.seg{min-width:150px}}
+td.dim{color:var(--muted)}
 .cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 .cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:normal}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
@@ -762,8 +772,8 @@ dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}
 .save-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px 20px;align-items:end}
 .save-row .btn{min-width:170px}
 @media(max-width:860px){.save-row{grid-template-columns:minmax(0,1fr)}.save-row .btn{margin-top:8px}}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{display:grid;gap:2px;align-content:start;padding:14px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
 .kpi-v{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi-l{font-size:14px;color:var(--ink)}
@@ -910,14 +920,23 @@ tr.editing select{min-width:10em;height:36px;padding:4px 32px 4px 8px;background
   </section>
 
   <section id="view-res" role="tabpanel" aria-labelledby="tab-res" hidden>
+    <div class="kpi-row">
     <div class="kpis" id="kpis">
-      <div class="kpi"><span class="kpi-v" id="k-n">0</span><span class="kpi-l">emplacements enregistrés</span><span class="kpi-s" id="k-n-s">valeurs à 75°, oct–mars</span></div>
+      <div class="kpi"><span class="kpi-v" id="k-n">0</span><span class="kpi-l">emplacements enregistrés</span><span class="kpi-s" id="k-n-s">classés selon 75°, oct–mars</span></div>
       <div class="kpi ok"><span class="kpi-v" id="k-ok">0</span><span class="kpi-l">au-dessus de 500 kWh/kW</span><span class="kpi-s" id="k-ok-p"></span></div>
       <div class="kpi mid"><span class="kpi-v" id="k-mid">0</span><span class="kpi-l">entre 400 et 500</span><span class="kpi-s" id="k-mid-p"></span></div>
       <div class="kpi low"><span class="kpi-v" id="k-low">0</span><span class="kpi-l">moins de 400</span><span class="kpi-s" id="k-low-p"></span></div>
     </div>
+    <div class="seg-box">
+      <span class="seg-l" id="seg-l">Classer selon l'inclinaison</span>
+      <div class="seg" role="group" aria-labelledby="seg-l">
+        <button type="button" data-b="75" aria-pressed="true">75°</button>
+        <button type="button" data-b="90" aria-pressed="false">90°</button>
+      </div>
+    </div>
+    </div>
     <div id="map-res" class="map" aria-label="Carte des emplacements enregistrés"></div>
-    <p class="legend"><span>Couleur des points, production d'hiver à 75° :</span><span><span class="dot" style="background:var(--ok)"></span>plus de 500 kWh/kW</span><span><span class="dot" style="background:var(--mid)"></span>de 400 à 500</span><span><span class="dot" style="background:var(--low)"></span>moins de 400</span><span><span class="dot" style="background:var(--na)"></span>pas de valeur à 75°</span></p>
+    <p class="legend"><span>Couleur des points, production d'hiver à <b class="lg-base">75°</b> :</span><span><span class="dot" style="background:var(--ok)"></span>plus de 500 kWh/kW</span><span><span class="dot" style="background:var(--mid)"></span>de 400 à 500</span><span><span class="dot" style="background:var(--low)"></span>moins de 400</span><span><span class="dot" style="background:var(--na)"></span>pas de valeur à <span class="lg-base">75°</span></span></p>
     <div class="toolbar">
       <button id="btn-export" class="btn primary">Exporter en CSV</button>
       <button id="btn-import" class="btn">Importer un CSV</button>
@@ -991,7 +1010,10 @@ const fmt = (n) => (n === null || n === undefined || n === '' || !Number.isFinit
 /* La valeur de référence est maintenant celle des panneaux à 75° ; 90° reste affichée à côté. */
 const val75 = (r) => { const v = r.pv75_hiver; return v === null || v === undefined || v === '' || !Number.isFinite(+v) ? null : +v; };
 const elig = (r) => val75(r) !== null && val75(r) > SEUIL;
-const niveau = (r) => { const v = val75(r); return v === null ? 'na' : v > SEUIL ? 'ok' : v >= 400 ? 'mid' : 'low'; };
+const valB = (r, b) => { const v = r[b === '90' ? 'pv90_hiver' : 'pv75_hiver']; return v === null || v === undefined || v === '' || !Number.isFinite(+v) ? null : +v; };
+const niveauB = (r, b) => { const v = valB(r, b); return v === null ? 'na' : v > SEUIL ? 'ok' : v >= 400 ? 'mid' : 'low'; };
+const niveau = (r) => niveauB(r, '75');
+let base = '75';   // inclinaison utilisée pour la carte et les chiffres clés de la page Résultats
 const AFFECTATIONS = ['Vigne', 'Camping', 'Terrain de foot', 'Terrain de tennis', 'Piscine', 'Autre'];
 const ICON_EDIT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_DEL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1253,13 +1275,24 @@ function ensureMapRes() {
   mapRes = makeMap('map-res', () => say($('#msg-res'), "La couche OFEN n'a pas pu s'afficher."));
   layerRes = L.featureGroup().addTo(mapRes);
 }
+function syncBase() {
+  document.querySelectorAll('.seg button[data-b]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.b === base)));
+  document.querySelectorAll('.lg-base').forEach((e) => { e.textContent = base + '°'; });
+}
+document.querySelectorAll('.seg button[data-b]').forEach((btn) => btn.addEventListener('click', () => setBase(btn.dataset.b)));
+function setBase(b) {
+  if (b === base) return;
+  base = b;
+  if (sort.key === 'pv75_hiver' || sort.key === 'pv90_hiver') sort.key = `pv${b}_hiver`;  // le tri suit l'inclinaison choisie
+  syncBase(); renderSummary(); renderTable(); renderMap(false);
+}
 function renderMap(fit = true) {
   if (!mapRes) return;
   layerRes.clearLayers(); markers.clear();
   for (const r of rows) {
     if (!Number.isFinite(+r.lat) || !Number.isFinite(+r.lon)) continue;
     const m = L.circleMarker([+r.lat, +r.lon], {radius: 8, weight: 2, color: '#fff',
-      fillColor: css('--' + niveau(r)), fillOpacity: 0.95});
+      fillColor: css('--' + niveauB(r, base)), fillOpacity: 0.95});
     const lieuTxt = [r.affectation, r.commune && `${r.commune}${r.canton ? ' (' + r.canton + ')' : ''}`, Number.isFinite(+r.altitude) && r.altitude !== null && r.altitude !== '' ? `${fmt(r.altitude)} m` : ''].filter(Boolean).join(' · ');
     m.bindPopup(`<b>${esc(r.nom || 'Sans nom')}</b>${lieuTxt ? '<br>' + esc(lieuTxt) : ''}<br>Oct–mars : <b>${fmt(r.pv75_hiver)}</b> kWh/kWp à 75° · ${fmt(r.pv90_hiver)} à 90°<br>Fiches OFEN : <a href="${popupUrl(r.feature_id, LAYER75)}" target="_blank" rel="noopener">75°</a> · <a href="${popupUrl(r.feature_id, LAYER)}" target="_blank" rel="noopener">90°</a>`);
     m.addTo(layerRes); markers.set(r.id, m);
@@ -1287,8 +1320,9 @@ function renderTable() {
       <td class="l">${ed ? `<select class="ed-aff" aria-label="Affectation">${affOptions(r.affectation)}</select>` : esc(r.affectation || '—')}</td>
       <td class="l">${esc(r.commune || '—')}<br><small class="muted">${esc(r.canton || '')}</small></td>
       <td>${fmt(r.altitude)}</td>
-      <td class="tot"><span class="badge ${niveau(r)}">${fmt(r.pv75_hiver)}</span></td>
-      <td class="t90">${fmt(r.pv90_hiver)}</td>
+      ${['75', '90'].map((b) => (b === base
+        ? `<td class="tot"><span class="badge ${niveauB(r, b)}">${fmt(r[`pv${b}_hiver`])}</span></td>`
+        : `<td class="dim">${fmt(r[`pv${b}_hiver`])}</td>`)).join('')}
       ${MOIS.map(([k]) => `<td class="dual"><b>${fmt(r['pv75_' + k])}</b><small>${fmt(r['pv90_' + k])}</small></td>`).join('')}
       <td>${fmt(r.pv75_annuel)}</td><td class="t90">${fmt(r.pv90_annuel)}</td><td class="l">${esc(new Date(r.date_requete).toLocaleDateString('fr-CH'))}</td>
       <td><div class="acts">${ed
@@ -1298,12 +1332,12 @@ function renderTable() {
     : `<tr><td colspan="${HEAD.length + 1}" class="empty">Aucun emplacement. Analyse un point dans l'onglet « Ajouter un emplacement » puis enregistre-le, ou importe un CSV.</td></tr>`;
 }
 function renderSummary() {
-  const n = rows.length, na = rows.filter((r) => niveau(r) === 'na').length, n75 = n - na;
-  const k = rows.filter((r) => niveau(r) === 'ok').length, m = rows.filter((r) => niveau(r) === 'mid').length, lo = rows.filter((r) => niveau(r) === 'low').length;
+  const nb = (lv) => rows.filter((r) => niveauB(r, base) === lv).length;
+  const n = rows.length, na = nb('na'), n75 = n - na, k = nb('ok'), m = nb('mid'), lo = nb('low');
   const pct = (x) => (n75 ? `${Math.round(x / n75 * 100)} % des emplacements` : '');
   $('#count').textContent = n;
   $('#k-n').textContent = n;
-  $('#k-n-s').textContent = na ? `dont ${na} sans valeur à 75°` : 'valeurs à 75°, oct–mars';
+  $('#k-n-s').textContent = na ? `dont ${na} sans valeur à ${base}°` : `classés selon ${base}°, oct–mars`;
   $('#k-ok').textContent = k; $('#k-ok-p').textContent = pct(k);
   $('#k-mid').textContent = m; $('#k-mid-p').textContent = pct(m);
   $('#k-low').textContent = lo; $('#k-low-p').textContent = pct(lo);
